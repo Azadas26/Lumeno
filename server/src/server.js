@@ -33,6 +33,6 @@ app.use('*', (req, res) => {
 });
 
 app.listen(5001, () => {
-  console.log('server is running');
+  console.log('server is running...');
   ConnectDb();
 });
