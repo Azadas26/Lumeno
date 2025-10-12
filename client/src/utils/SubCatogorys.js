@@ -1,0 +1,43 @@
+export const categoryOptions = {
+    "Organic or Homemade": [
+      "Vegetables & Greens",
+      "Fruits (seasonal & greenhouse)",
+      "Mushrooms",
+      "Eggs & Poultry",
+      "Fish & Meat (antibiotic-free)",
+      "Subscription Boxes (Weekly Basket)",
+      "Seasonal Fruits (Mangoes, Jackfruit, etc.)",
+    ],
+    "Home-bakers or Homemaker food": [
+      "Cakes & Desserts",
+      "Snacks & Sweets",
+      "Pickles & Preserves",
+      "Meals / Lunch boxes",
+      "Beverages / Homemade Juices",
+    ],
+    "Thrift & Retail": [
+      "Clothing",
+      "Footwear",
+      "Jewelry & Accessories",
+      "Home Decor",
+      "Bags & Wallets",
+      "Limited Batch Sarees/Kurtis",
+      "Festival / Gift Hampers",
+      "Bouquets & Decor Gifts",
+      "Handmade Crafts",
+    ],
+    "Skills & Services": [
+      "Content Writing / Report Help",
+      "Artwork / Sketches / Crafts",
+      "Small Repairs / Handyman",
+      "Digital Design / Posters",
+      "Graphic Design / Logo Design",
+      "Carpentry / Furniture Work",
+      "App / Website Projects",
+      "Video Editing / Photography",
+      "Tutoring / Coaching",
+      "Music / Art / Dance Classes",
+      "Workshops & Online Lessons",
+      "Consultation / Training Sessions",
+    ]
+  };
