@@ -114,7 +114,7 @@ const PopUpChat = () => {
                                 {/* Bot message (Left) */}
                                 {msg.text.bot && (
                                     <div className="flex justify-start my-2">
-                                        <div className="px-3 py-2 rounded-2xl max-w-xs w-fit bg-blue-500 text-white rounded-bl-sm">
+                                        <div className="px-3 py-2 rounded-2xl max-w-xs w-fit bg-green-300 text-gray-700  rounded-bl-sm">
                                             {msg.text.bot}
                                         </div>
                                     </div>
@@ -148,10 +148,10 @@ const PopUpChat = () => {
                             value={inputMessage}
                             onChange={(e) => setInputMessage(e.target.value)}
                             onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-                            className="flex-1 px-3 py-1 text-sm border rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            className="flex-1 px-3 py-1 text-sm border rounded-full focus:outline-none focus:ring-2 focus:ring-green-400"
                         />
                         <button
-                            className="text-sm bg-[#1a63d9] text-white px-3 py-1 rounded-full flex items-center justify-center"
+                            className="text-sm bg-[#4dd91a] text-gray-700 px-3 py-1 rounded-full flex items-center justify-center"
                             onClick={sendMessage}
                         >
                             <IoMdSend size={18} />

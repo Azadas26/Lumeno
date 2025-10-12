@@ -7,8 +7,9 @@ export const ProductContextProvider = ({ children }) => {
     const [fetchedProducts, setFetchedProducts] = useState([])
     const [showProducts, setShowProducts] = useState([])
     const [productsHistory, setProductsHistory] = useState([])
-    const [wishlistToggle,setwidhListToggle] = useState(false)
-    const [restart,setRestart] = useState(false)
+    const [wishlistToggle, setwidhListToggle] = useState(false)
+    const [restart, setRestart] = useState(false);
+    const [selectedCat, setSelectedCat] = useState("All");
 
     const StorePrevSearcHProducts = (key, searchedProduct) => {
         setProductsHistory({
@@ -32,7 +33,7 @@ export const ProductContextProvider = ({ children }) => {
 
     useEffect(() => {
         fetchProductforDisplay()
-    }, [wishlistToggle,restart])
+    }, [wishlistToggle, restart])
 
     const value = {
         fetchedProducts,
@@ -43,7 +44,8 @@ export const ProductContextProvider = ({ children }) => {
         productsHistory,
         setwidhListToggle,
         wishlistToggle,
-        restart,setRestart
+        restart, setRestart,
+        selectedCat, setSelectedCat
     }
 
     return (

@@ -6,7 +6,7 @@ import { Leaf } from 'lucide-react'
 const ButtonLists = ({ name, first, id }) => {
 
 
-    const { fetchedProducts, setShowProducts } = useContext(ProductContext)
+    const { fetchedProducts, setShowProducts, selectedCat, setSelectedCat } = useContext(ProductContext)
     const { selectedtab, setSelectedTab, dark } = useContext(AppContext)
 
     const ShowSelectedItem = (name, id) => {
@@ -14,7 +14,12 @@ const ButtonLists = ({ name, first, id }) => {
         if (name === "All") {
             setShowProducts(fetchedProducts)
         } else {
+            ;
+
             const selectedItems = fetchedProducts.filter(item => {
+
+                console.log("fetchedProducts", item.category.toUpperCase(), "Name", name.toUpperCase())
+
                 return item.category.toUpperCase() === name.toUpperCase()
             });
             console.log("Selected items", selectedItems);
@@ -26,7 +31,10 @@ const ButtonLists = ({ name, first, id }) => {
     return (
         <div className='grow'>
             <button
-                onClick={() => ShowSelectedItem(name, id)}
+                onClick={() => {
+                    ShowSelectedItem(name, id)
+                    setSelectedCat(name)
+                }}
                 className={`flex items-center justify-center gap-3 py-2 px-3 m-2 w-auto font-medium rounded-lg text-sm whitespace-nowrap overflow-hidden text-ellipsis 
         ${selectedtab === id
                         ? dark
@@ -37,7 +45,7 @@ const ButtonLists = ({ name, first, id }) => {
                             : "bg-gray-100 hover:bg-gray-200"
                     }`}
             >
-                {name} 
+                {name}
             </button>
 
         </div >

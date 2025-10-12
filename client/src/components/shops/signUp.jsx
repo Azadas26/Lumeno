@@ -142,7 +142,7 @@ const ShopSignUp = () => {
               <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 size-5" />
               <input
                 type="text"
-                className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-3 focus:ring-2 focus:ring-blue-500 transition"
+                className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-3 focus:ring-2 focus:ring-green-500 transition"
                 placeholder=" ABC Stores"
                 value={formData.shopname}
                 onChange={e =>
@@ -158,7 +158,7 @@ const ShopSignUp = () => {
                 <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 size-5" />
                 <input
                   type="text"
-                  className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition shadow-sm"
+                  className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-3 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition shadow-sm"
                   placeholder="Shop location..."
                   value={formData.locationName}
                   onChange={e =>
@@ -180,7 +180,7 @@ const ShopSignUp = () => {
               <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 size-5" />
               <input
                 type="text"
-                className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-3 focus:ring-2 focus:ring-blue-500 transition"
+                className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-3 focus:ring-2 focus:ring-green-500 transition"
                 placeholder="+9999999999"
                 value={formData.phonenumber}
                 onChange={e =>
@@ -199,7 +199,7 @@ const ShopSignUp = () => {
             <div className="relative">
               <FileText className="absolute left-3 top-4 transform -translate-y-1/2 text-gray-500 size-5" />
               <textarea
-                className="w-full h-24 border border-gray-300 rounded-lg pl-10 pr-3 py-2 focus:ring-2 focus:ring-blue-500 transition text-center"
+                className="w-full h-24 border border-gray-300 rounded-lg pl-10 pr-3 py-2 focus:ring-2 focus:ring-green-500 transition text-center"
                 placeholder="Enter shop description..."
                 value={formData.description}
                 onChange={e =>
@@ -215,7 +215,7 @@ const ShopSignUp = () => {
               <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 size-5" />
               <input
                 type="email"
-                className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-3 focus:ring-2 focus:ring-blue-500 transition"
+                className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-3 focus:ring-2 focus:ring-green-500 transition"
                 placeholder="you@example.com"
                 value={formData.email}
                 onChange={e =>
@@ -232,7 +232,7 @@ const ShopSignUp = () => {
               <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 size-5" />
               <input
                 type={showPassword ? 'text' : 'password'}
-                className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-10 focus:ring-2 focus:ring-blue-500 transition"
+                className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-10 focus:ring-2 focus:ring-green-500 transition"
                 placeholder="••••••••"
                 value={formData.password}
                 onChange={e =>
@@ -256,7 +256,7 @@ const ShopSignUp = () => {
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-full py-3 text-white font-semibold rounded-lg bg-blue-500 hover:bg-blue-600 transition"
+            className="w-full py-3 text-gray-700 font-semibold rounded-lg bg-green-500 hover:bg-green-600 transition"
           >
             {loading ? 'Signing Up...' : 'Sign Up'}
           </button>
@@ -265,8 +265,8 @@ const ShopSignUp = () => {
           <p className="text-center text-gray-600 text-sm mt-4">
             Already have an account?{' '}
             <Link
-              to="/user/login"
-              className="text-blue-500 font-semibold hover:underline"
+              to="/shop/login"
+              className="text-green-500 font-semibold hover:underline"
             >
               Login
             </Link>

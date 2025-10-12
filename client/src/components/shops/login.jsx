@@ -69,7 +69,7 @@ const ShopLogin = () => {
               <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 size-5" />
               <input
                 type="email"
-                className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-3 focus:ring-2 focus:ring-blue-500 transition"
+                className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-3 focus:ring-2 focus:ring-green-500 transition"
                 placeholder="you@example.com"
                 value={formData.email}
                 onChange={e =>
@@ -86,7 +86,7 @@ const ShopLogin = () => {
               <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 size-5" />
               <input
                 type={showPassword ? 'text' : 'password'}
-                className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-10 focus:ring-2 focus:ring-blue-500 transition"
+                className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-10 focus:ring-2 focus:ring-green-500 transition"
                 placeholder="••••••••"
                 value={formData.password}
                 onChange={e =>
@@ -110,7 +110,7 @@ const ShopLogin = () => {
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-full py-3 text-white font-semibold rounded-lg bg-blue-500 hover:bg-blue-600 transition"
+            className="w-full py-3 text-gray-700 font-semibold rounded-lg bg-green-500 hover:bg-green-600 transition"
           >
             {loading ? 'logging In...' : 'Log In'}
           </button>
@@ -120,7 +120,7 @@ const ShopLogin = () => {
             Dont't have an account?{' '}
             <Link
               to="/shop/signUp"
-              className="text-blue-500 font-semibold hover:underline"
+              className="text-green-500 font-semibold hover:underline"
             >
               signUp
             </Link>

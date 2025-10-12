@@ -111,7 +111,7 @@ export const AppContextProvider = ({ children }) => {
 
 
   const value = {
-    name: 'vipin',
+    name: 'lumeno',
     isAuth,
     user,
     setUser,

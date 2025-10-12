@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useContext } from 'react';
 import {
   Plus,
   Package,
@@ -42,6 +42,7 @@ import OrdersChart from '../Chart';
 import { FaMoneyBillWave } from 'react-icons/fa';
 import LogoutButton from '../logout';
 import { categoryOptions } from '../../utils/SubCatogorys';
+import { AppContext } from '../../context/AppContext';
 
 const ShopHome = () => {
   const [isAddingProduct, setIsAddingProduct] = useState(false);
@@ -80,6 +81,8 @@ const ShopHome = () => {
   const ordersRef = useRef(null);
   const usersRef = useRef(null);
   const fullfillRef = useRef(null);
+
+  const { isShopAuth, setIsShopAuth, shop, setShop } = useContext(AppContext)
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -303,9 +306,9 @@ const ShopHome = () => {
     {
       title: 'Total Products',
       value: productList.length,
-      icon: () => <Boxes size={28} className="text-white" />,
+      icon: () => <Boxes size={28} className="text-gray-600" />,
       trend: 'Click to CheckOut the products...',
-      color: 'bg-blue-500',
+      color: 'bg-green-500',
       onClick: () => {
         setShowProducts(true);
         setShowOrderStatus(false);
@@ -393,10 +396,24 @@ const ShopHome = () => {
 
   const subCategories = categoryOptions[formData.category] || [];
 
+  const doShopLogout = async () => {
+
+    try {
+      await Axios.post('/shop/logout')
+      setShop(null);
+      setIsShopAuth(false);
+      Navigate('/shop/login')
+      toast.success("Loggedout Successfully")
+    } catch (error) {
+      console.log(error);
+
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className='absolute left-4' onClick={() => { }} ><LogoutButton /></div>
+        <div className='absolute left-4' onClick={() => { doShopLogout() }} ><LogoutButton /></div>
         <div
           className={`flex justify-between items-center mb-8 transition-all duration-500 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
             }`}
@@ -415,7 +432,7 @@ const ShopHome = () => {
               setShowPendingOrders(false);
               setShowUsers(false);
             }}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center transform transition-transform duration-200 hover:scale-105"
+            className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center transform transition-transform duration-200 hover:scale-105"
           >
             <Plus className="h-5 w-5 mr-2" />
             Add Product
@@ -474,7 +491,7 @@ const ShopHome = () => {
               >
                 <div className="flex items-center space-x-4">
                   <div className="bg-blue-100 p-3 rounded-lg">
-                    <action.icon className="h-6 w-6 text-blue-600" />
+                    <action.icon className="h-6 w-6 text-green-600" />
                   </div>
                   <div>
                     <h3 className="font-medium text-gray-900">{action.title}</h3>
@@ -572,7 +589,7 @@ const ShopHome = () => {
                   </div>
                 </div>
 
-                
+
 
                 {/* /////////////////////////////////////////////////////////////////////////////////////// */}
 
@@ -701,7 +718,7 @@ const ShopHome = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transform transition-transform duration-200 hover:scale-105"
+                  className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transform transition-transform duration-200 hover:scale-105"
                 >
                   Add Product
                 </button>
@@ -718,7 +735,7 @@ const ShopHome = () => {
           >
             <button
               onClick={() => setShowProducts(false)}
-              className="absolute top-2 right-2 px-3 py-1 bg-blue-500 text-white rounded-md hover:bg-red-600"
+              className="absolute top-2 right-2 px-3 py-1 bg-green-500 text-white rounded-md hover:bg-red-600"
             >
               Close
             </button>
@@ -811,7 +828,7 @@ const ShopHome = () => {
                         </p>
                         <button
                           onClick={() => handleEdit(product)}
-                          className="mt-2 flex items-center px-3 py-1 bg-blue-500 text-white rounded-md hover:bg-blue-600 text-sm opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="mt-2 flex items-center px-3 py-1 bg-green-500 text-white rounded-md hover:bg-green-600 text-sm opacity-0 group-hover:opacity-100 transition-opacity"
                         >
                           <Edit2 className="h-4 w-4 mr-1" />
                           Edit
@@ -845,7 +862,7 @@ const ShopHome = () => {
           >
             <button
               onClick={() => setShowPendingOrders(false)}
-              className="absolute top-2 right-2 px-3 py-1 bg-blue-500 text-white rounded-md hover:bg-red-600"
+              className="absolute top-2 right-2 px-3 py-1 bg-green-500 text-white rounded-md hover:bg-red-600"
             >
               Close
             </button>
@@ -966,7 +983,7 @@ const ShopHome = () => {
             {showPendingOrders && (
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="fixed bottom-6 right-6 bg-blue-600 text-white px-4 py-2 rounded-lg shadow-lg hover:bg-blue-700 transition"
+                className="fixed bottom-6 right-6 bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg hover:bg-green-700 transition"
               >
                 Back to Top
               </button>
@@ -982,7 +999,7 @@ const ShopHome = () => {
           >
             <button
               onClick={() => setShowFullfilledOrders(false)}
-              className="absolute top-2 right-2 px-3 py-1 bg-blue-500 text-white rounded-md hover:bg-red-600"
+              className="absolute top-2 right-2 px-3 py-1 bg-green-500 text-white rounded-md hover:bg-red-600"
             >
               Close
             </button>
@@ -1077,7 +1094,7 @@ const ShopHome = () => {
             {showfullfilledOrders && (
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="fixed bottom-6 right-6 bg-blue-600 text-white px-4 py-2 rounded-lg shadow-lg hover:bg-blue-700 transition"
+                className="fixed bottom-6 right-6 bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg hover:bg-green-700 transition"
               >
                 Back to Top
               </button>
@@ -1093,7 +1110,7 @@ const ShopHome = () => {
           >
             <button
               onClick={() => setShowUsers(false)}
-              className="absolute top-2 right-2 px-3 py-1 bg-blue-500 text-white rounded-md hover:bg-red-600"
+              className="absolute top-2 right-2 px-3 py-1 bg-green-500 text-white rounded-md hover:bg-red-600"
             >
               Close
             </button>
@@ -1165,7 +1182,7 @@ const ShopHome = () => {
             {showUsers && (
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="fixed bottom-6 right-6 bg-blue-600 text-white px-4 py-2 rounded-lg shadow-lg hover:bg-blue-700 transition"
+                className="fixed bottom-6 right-6 bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg hover:bg-green-700 transition"
               >
                 Back to Top
               </button>
@@ -1178,7 +1195,7 @@ const ShopHome = () => {
           <div>
             <button
               onClick={() => setShowOrderStatus(false)}
-              className="absolute top-2 right-2 px-3 py-1 bg-blue-500 text-white rounded-md hover:bg-red-600"
+              className="absolute top-2 right-2 px-3 py-1 bg-green-500 text-white rounded-md hover:bg-red-600"
             >
               Close
             </button>

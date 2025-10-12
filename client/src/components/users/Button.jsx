@@ -9,7 +9,7 @@ const buttonNames = [
     "All",
     "Organic or Homemade",
     "Home-bakers or Homemaker food",
-    "Thrift & Retai",
+    "Thrift & Retail",
     "Skills & Services",
 
 ];
