@@ -1,5 +1,22 @@
 import mongoose, { Schema } from 'mongoose';
 
+const reviewSchema = new mongoose.Schema({
+  userId: {
+    type: Schema.Types.ObjectId,
+    ref: "User",
+    required: true
+  },
+  rating: {
+    type: String,
+    required: true,
+    default: "5"
+  },
+  msg: {
+    type: String,
+    required: true
+  }
+});
+
 const productSchema = new mongoose.Schema({
   productname: {
     type: String,
@@ -37,6 +54,10 @@ const productSchema = new mongoose.Schema({
   shop: {
     type: Schema.Types.ObjectId,
     ref: "Shop",
+  },
+  review: {
+    type: [reviewSchema],
+    default: []
   }
 });
 

@@ -48,6 +48,8 @@ const UserSignUp = () => {
     if (!formData.email.trim()) return toast.error("Email is required");
     if (!formData.locationName.trim()) return toast.error("location is required");
     if (!formData.phoneNumber.trim()) return toast.error("Phonenumber is required");
+    if (!/^[0-9]{10}$/.test(formData.phoneNumber.trim()))
+      return toast.error('Invalid phone number, enter 10 digits only');
 
     if (!formData.password) return toast.error("Password is required");
     if (formData.password.length < 6) return toast.error("Password must be at least 6 characters");
@@ -176,7 +178,7 @@ const UserSignUp = () => {
 
               {/* Suggestions Box */}
               {showsearch && searchLocation.trim() && (
-                <div onMouseLeave={()=>setShowSearch(false)} className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-md max-h-40 overflow-y-auto">
+                <div onMouseLeave={() => setShowSearch(false)} className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-md max-h-40 overflow-y-auto">
                   {searchLocationArray.length > 0 ? (
                     searchLocationArray.map((loc, index) => (
                       <div

@@ -61,6 +61,9 @@ const ShopSignUp = () => {
       return toast.error('location is required');
     if (!formData.phonenumber.trim())
       return toast.error('Phonenumber is required');
+    if (!/^[0-9]{10}$/.test(formData.phonenumber.trim()))
+      return toast.error('Invalid phone number, enter 10 digits only');
+
 
     if (!formData.password) return toast.error('Password is required');
     if (formData.password.length < 6)
@@ -89,7 +92,7 @@ const ShopSignUp = () => {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           toast.success(`Location : ${position.coords.latitude} X ${position.coords.longitude}`)
-          setFormData({...formData,lat:position.coords.latitude,lng:position.coords.longitude})
+          setFormData({ ...formData, lat: position.coords.latitude, lng: position.coords.longitude })
         },
         (error) => {
           console.error("Error getting location: ", error);

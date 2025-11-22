@@ -32,7 +32,8 @@ import {
   UpdateProfile,
   topShops,
   ChatWithAI,
-  getCahtMessages
+  getCahtMessages,
+  doProductReview
 } from '../controller/userController.js';
 
 const router = express.Router();
@@ -89,7 +90,9 @@ router.post('/UpdateProfile', UserPrivateRoute, UpdateProfile)
 
 router.get('/topShops', UserPrivateRoute, topShops)
 
-router.post('/chatwithAI', UserPrivateRoute, ChatWithAI)
+router.post('/chatwithAI', UserPrivateRoute, ChatWithAI) 
 router.get('/getCahtMessages', UserPrivateRoute, getCahtMessages)
+
+router.post('/review', UserPrivateRoute, doProductReview)
 
 export default router;

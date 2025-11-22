@@ -6,6 +6,8 @@ import Product from '../models/product_model.js';
 import cloudinary from '../lib/cloudinary.js';
 import Order from '../models/order_model.js';
 import { userNotify } from '../lib/notification.js';
+import validator from 'validator';
+
 
 
 
@@ -33,11 +35,23 @@ export const signup = async (req, res) => {
       return res.status(400).json({ message: 'All fields are required' });
     }
 
-    if (password.length < 6) {
-      return res
-        .status(400)
-        .json({ message: 'Password must be at least 6 characters' });
+    const isStrong = validator.isStrongPassword(password, {
+      minLength: 8,
+      minLowercase: 1,
+      minUppercase: 1,   // ✅ Require at least 1 capital letter
+      minNumbers: 1,
+      minSymbols: 1,     // ✅ Require at least 1 symbol
+    });
+
+    if (!isStrong) {
+      console.log("Password must contain at least 8 characters, including 1 uppercase letter, 1 number, and 1 symbol.");
+
+      return res.status(400)
+        .json({ message: "Password must contain at least 8 characters, including 1 uppercase letter, 1 number, and 1 symbol." });
+
+
     }
+
 
     const shop = await Shop.findOne({ email });
 
@@ -135,7 +149,7 @@ export const login = async (req, res) => {
 export const logout = async (req, res) => {
   try {
     console.log("Shop Log out");
-    
+
     res.cookie('shop_jwt', '', { maxAge: 0 });
     res.status(200).json({ message: 'Logged out successfully' });
   } catch (error) {
@@ -272,17 +286,17 @@ export const pendingOrders = async (req, res) => {
         orderId: order._id,
         user: order.user,
         orderReady: order.shopProduct[0].orderReady,
-        isDelivered:order.shopProduct[0].isDelivered,
+        isDelivered: order.shopProduct[0].isDelivered,
         products: shopOrder
           ? shopOrder.products.map(p => ({
-              _id: p._id,
-              productId: p.productId._id,
-              name: p.productId.productname,
-              price: p.productId.price,
-              image: p.productId.productimage,
-              quantity: p.quantity,
-              date: p.date,
-            }))
+            _id: p._id,
+            productId: p.productId._id,
+            name: p.productId.productname,
+            price: p.productId.price,
+            image: p.productId.productimage,
+            quantity: p.quantity,
+            date: p.date,
+          }))
           : [],
       };
     });
@@ -338,14 +352,14 @@ export const fullfilledOrders = async (req, res) => {
         user: order.user,
         products: shopOrder
           ? shopOrder.products.map(p => ({
-              _id: p._id,
-              productId: p.productId._id,
-              name: p.productId.productname,
-              price: p.productId.price,
-              image: p.productId.productimage,
-              quantity: p.quantity,
-              date: p.date,
-            }))
+            _id: p._id,
+            productId: p.productId._id,
+            name: p.productId.productname,
+            price: p.productId.price,
+            image: p.productId.productimage,
+            quantity: p.quantity,
+            date: p.date,
+          }))
           : [],
       };
     });
@@ -387,16 +401,16 @@ export const completeOrder = async (req, res) => {
     order.shopProduct[shopIndex].isDelivered = true;
 
     await order.save();
-    
+
 
     const shopProducts = {
       user: order.user,
       products: order.shopProduct[shopIndex].products,
       isDelivered: true,
     };
-    const productNames =shopProducts.products.map(product => product.productId.productname).join(', ');
-    
-    userNotify( shopProducts.user._id,
+    const productNames = shopProducts.products.map(product => product.productId.productname).join(', ');
+
+    userNotify(shopProducts.user._id,
       `Your order for ${productNames} has been delivered successfully! 🚚`,
       false)
 
@@ -440,8 +454,8 @@ export const completeOrderReady = async (req, res) => {
       orderReady: true,
     };
 
-    const productNames =shopProducts.products.map(product => product.productId.productname).join(', ');
-    
+    const productNames = shopProducts.products.map(product => product.productId.productname).join(', ');
+
     userNotify(shopProducts.user._id,
       `Your order for ${productNames} is ready for pickup! 📦`,
       false)

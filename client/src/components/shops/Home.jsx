@@ -43,6 +43,7 @@ import { FaMoneyBillWave } from 'react-icons/fa';
 import LogoutButton from '../logout';
 import { categoryOptions } from '../../utils/SubCatogorys';
 import { AppContext } from '../../context/AppContext';
+import Loading from '../Loading';
 
 const ShopHome = () => {
   const [isAddingProduct, setIsAddingProduct] = useState(false);
@@ -77,6 +78,8 @@ const ShopHome = () => {
     price: '',
     quantity: '',
   });
+  const [isCompleteAddProduct, setIsCompleteAddProduct] = useState(true)
+
   const productRef = useRef(null);
   const ordersRef = useRef(null);
   const usersRef = useRef(null);
@@ -247,7 +250,9 @@ const ShopHome = () => {
       price: Number(formData.price),
     };
     try {
+      setIsCompleteAddProduct(false)
       const { data } = await Axios.post('/shop/add-product', finalData);
+      setIsCompleteAddProduct(true)
       if (data.success) {
         setImagePreview('');
         setProductImage('');
@@ -706,22 +711,33 @@ const ShopHome = () => {
               </div>
 
               <div className="flex justify-end space-x-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsAddingProduct(false);
-                    setImagePreview('');
-                  }}
-                  className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transform transition-transform duration-200 hover:scale-105"
-                >
-                  Add Product
-                </button>
+
+                {
+                  isCompleteAddProduct ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsAddingProduct(false);
+                          setImagePreview('');
+                        }}
+                        className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50"
+                      >
+                        Cancel
+                      </button>
+
+                      <button
+                        type="submit"
+                        className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transform transition-transform duration-200 hover:scale-105 ml-2"
+                      >
+                        Add Product
+                      </button>
+                    </>
+                  ) : (
+                    <Loading />
+                  )
+                }
+
               </div>
             </form>
           </div>

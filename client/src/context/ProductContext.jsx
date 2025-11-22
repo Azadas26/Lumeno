@@ -22,6 +22,10 @@ export const ProductContextProvider = ({ children }) => {
         try {
             const { data } = await Axios.get('/user/getProdects');
             console.log("Top Product for desiplay", data);
+
+            console.log("Prooo",data);
+            
+
             setFetchedProducts(data.products)
             setShowProducts(data.products)
 

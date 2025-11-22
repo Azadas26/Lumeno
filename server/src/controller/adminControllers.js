@@ -3,6 +3,8 @@ import jwt from 'jsonwebtoken'
 import { config } from 'dotenv'
 import Shop from "../models/shop_model.js";
 import User from "../models/user_model.js";
+import transporter from "../lib/nodeMailer.js";
+import { AdminAcceptedTheRequrst } from "../lib/AdminAcceptShopMailTemp.js";
 config()
 
 export const login = async (req, res) => {
@@ -68,6 +70,23 @@ export const acceptReq = async (req, res) => {
 
   try {
     const shop = await Shop.findByIdAndUpdate({ _id: shopId }, { isAccept: true })
+    console.log("Shooo", shop);
+
+    const sendAcceptedMailToShop = async () => {
+      const mailOption = {
+        from: process.env.SENDER_EMAIL,
+        to: shop.email,
+        subject: "Shop Request Accepeted",
+        // text: "MERN Email Authentication confirm",
+        html: AdminAcceptedTheRequrst(shop?.shopname, shop._id)
+      };
+
+      const info = await transporter.sendMail(mailOption);
+      console.log("Mail", info);
+    }
+
+    sendAcceptedMailToShop();
+
     return res.status(200).json({ message: `Request from ${shop.shopname} is accepted` })
   } catch (e) {
     return res.status(500).json(e.messsage)

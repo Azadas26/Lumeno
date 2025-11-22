@@ -18,6 +18,8 @@ import mongoose from 'mongoose';
 import { use } from 'react';
 import { CHATBOT_MESSAGE_TEMPLATE } from '../lib/DummyMail.js';
 import transporter from '../lib/nodeMailer.js';
+import validator from 'validator';
+
 
 
 dotenv.config();
@@ -29,11 +31,27 @@ export const signup = async (req, res) => {
       return res.status(400).json({ message: 'All fields are required' });
     }
 
-    if (password.length < 6) {
-      return res
-        .status(400)
-        .json({ message: 'Password must be at least 6 characters' });
+
+
+    const isStrong = validator.isStrongPassword(password, {
+      minLength: 8,
+      minLowercase: 1,
+      minUppercase: 1,
+      minNumbers: 1,
+      minSymbols: 1,
+    });
+
+    if (!isStrong) {
+      console.log("Password must contain at least 8 characters, including 1 uppercase letter, 1 number, and 1 symbol.");
+
+      return res.status(400)
+        .json({ message: "Password must contain at least 8 characters, including 1 uppercase letter, 1 number, and 1 symbol." });
+
+
     }
+
+
+
 
     const user = await User.findOne({ email });
 
@@ -765,12 +783,14 @@ export const getProducts = async (req, res) => {
 export const getSingleproduct = async (req, res) => {
   const { proId } = req.params;
   try {
-    const product = await Product.findOne({ _id: proId }).populate("shop")
+    const product = await Product.findOne({ _id: proId }).populate("shop").populate("review.userId")
     console.log(product);
 
     if (!product) {
       res.status(404).json({ message: "Product not Found", success: false })
     }
+    console.log(product);
+
     res.status(200).json({ message: "Product Found", product, success: true })
 
   } catch (error) {
@@ -1030,6 +1050,8 @@ export const ChatWithAI = async (req, res) => {
         };
 
         const info = await transporter.sendMail(mailOption);
+        console.log("Mail", info);
+
       }
 
 
@@ -1176,5 +1198,36 @@ export const getCahtMessages = async (req, res) => {
   } catch (error) {
     console.error("Error fetching chat messages:", error);
     res.status(500).json({ error: "Failed to fetch chat messages" });
+  }
+};
+
+export const doProductReview = async (req, res) => {
+  try {
+    const userId = req.user._id;
+    const { productId, rating, reviewText } = req.body;
+
+    console.log("Product Id", productId);
+
+
+    const product = await Product.findById(productId);
+    if (!product) {
+      return res.status(404).json({ error: "Product not found" });
+    }
+
+    const review = {
+      userId: userId,
+      msg: reviewText,
+      rating
+    };
+
+    product.review.push(review); // push into review array
+
+    await product.save(); // save document
+
+    res.status(200).json({ message: "Review added successfully", review });
+
+  } catch (error) {
+    console.error("Error adding review:", error);
+    res.status(500).json({ error: "Failed to add review" });
   }
 };

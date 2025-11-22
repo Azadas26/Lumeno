@@ -56,7 +56,7 @@ const UserLogin = () => {
           transition={{ duration: 0.5 }}
           className="text-center text-2xl font-bold text-gray-700"
         >
-          Login In
+          Login 
         </motion.div>
 
         <form onSubmit={handleSubmit} className="space-y-5">

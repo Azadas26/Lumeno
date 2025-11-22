@@ -27,8 +27,8 @@ const First_page = () => {
 
             <div className='flex items-center justify-around p-6  w-[80%] text-xl text-gray-500 font-bold'>
 
-                <h1 className='cursor-pointer'><a href="/user">Buy Products</a></h1>
-                <h1 className='cursor-pointer'><a href="/shop">Sell Products</a></h1>
+                <h1 className='cursor-pointer'><a href="/user" target="_blank">Buy Products</a></h1>
+                <h1 className='cursor-pointer'><a href="/shop" target="_blank">Sell Products</a></h1>
 
 
             </div>
